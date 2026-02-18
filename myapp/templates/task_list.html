@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+</head>
+<body>
+    <h1>My Tasks</h1>
+
+    {% for task in tasks %}
+        <p>
+            {% if task.completed %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+            {{ task.title }}
+        </p>
+    {% empty %}
+        <p>No tasks yet.</p>
+    {% endfor %}
+
+</body>
+</html>
