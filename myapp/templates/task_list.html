@@ -2,22 +2,41 @@
 <html>
 <head>
     <title>To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
-<body>
+<body class="d-flex flex-column justify-content-center align-items-center" style="height: 100vh;">
     <h1>My Tasks</h1>
 
     {% for task in tasks %}
-        <p>
-            {% if task.completed %}
-                ✅
-            {% else %}
-                ❌
-            {% endif %}
-            {{ task.title }}
+    <p>
+        {%if task.completed %}
+            ✅ {{ task.title }}
+            {%else%}    
+                ❌ {{ task.title }} 
+                {%endif%}
+
+                <a class="btn btn-success" href="{% url 'complete_task' task.id %}">
+                    {% if task.completed %}
+                    Mark Incomplete
+                    
+                    {% else %}
+                    Mark Complete
+                    {% endif %}
+                </a>
+
+
+            <a class="btn btn-danger" href="{% url 'delete_task' task.id %}" >DELETE</a>
         </p>
     {% empty %}
         <p>No tasks yet.</p>
     {% endfor %}
+
+    <h2>ADD TASK:</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter Task">
+        <button type="submit">ADD</button>
+    </form>
 
 </body>
 </html>
